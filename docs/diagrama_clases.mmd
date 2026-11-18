@@ -1,0 +1,101 @@
+classDiagram
+direction TB
+
+class Persona {
+  <<abstract>>
+  -String dniHuella
+  -String dniEnmascarado
+  -String nombreCompleto
+  -int edad
+  -String sexo
+  +describirRol()* String
+  +setDni(String)
+  +coincideConDni(String) boolean
+}
+class Paciente {
+  -String telefonoCifrado
+  -String caserio
+  -String seguro
+  -double peso
+  -double talla
+  -String diagnosticoCifrado
+  +calcularImc() double
+  +getTelefono() String
+  +getDiagnostico() String
+  +describirRol() String
+}
+class PersonalSalud {
+  -Cargo cargo
+  +describirRol() String
+}
+class Cita {
+  -int id
+  -LocalDateTime fechaHora
+  -String motivo
+  -EstadoCita estado
+  +cancelar()
+  +marcarAtendida()
+}
+class EstadoCita {
+  <<enumeration>>
+  PROGRAMADA
+  ATENDIDA
+  CANCELADA
+}
+class ProtectorDatos {
+  <<singleton>>
+  -ProtectorDatos INSTANCIA
+  -ProtectorDatos()
+  +getInstancia()$ ProtectorDatos
+  +huella(String) String
+  +cifrar(String) String
+  +descifrar(String) String
+  +enmascarar(String) String
+}
+class PersonaFactory {
+  <<factory>>
+  +crearPaciente(...)$ Paciente
+  +crearPersonal(Tipo, ...)$ PersonalSalud
+}
+class RepositorioPacientes {
+  <<interface>>
+  +guardar(Paciente)
+  +obtenerTodos() List
+}
+class RepositorioPacientesMemoria {
+  -List~Paciente~ pacientes
+}
+class GestionAtenciones {
+  +registrarPaciente(Paciente)
+  +filtrar(Predicate) List
+  +transformar(Function) List
+  +buscarPacientePorDni(String) Paciente
+}
+class GestionCitas {
+  -List~Cita~ citas
+  -List~PersonalSalud~ personal
+  +agendar(...) Cita
+  +registrarPersonal(PersonalSalud)
+}
+class ReporteSalud {
+  +edadPromedio() double
+  +imcPromedio() double
+  +pacientesPorCaserio() Map
+  +pacientesConImcFueraDeRango() List
+}
+
+Persona <|-- Paciente : herencia
+Persona <|-- PersonalSalud : herencia
+RepositorioPacientes <|.. RepositorioPacientesMemoria : realizacion
+GestionAtenciones o-- RepositorioPacientes : agregacion
+RepositorioPacientesMemoria o-- Paciente : agregacion
+GestionCitas *-- Cita : composicion
+GestionCitas o-- PersonalSalud : agregacion
+Cita --> Paciente : asociacion
+Cita --> PersonalSalud : asociacion
+Cita --> EstadoCita
+Persona ..> ProtectorDatos : usa
+Paciente ..> ProtectorDatos : usa
+PersonaFactory ..> Paciente : crea
+PersonaFactory ..> PersonalSalud : crea
+ReporteSalud ..> Paciente : lee
