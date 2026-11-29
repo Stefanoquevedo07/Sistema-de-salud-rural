@@ -1,7 +1,7 @@
 JUnit version 4.13.2
 
-Time: 0.192
+Time: 0.495
 
-OK (31 tests)
+OK (37 tests)
 
-Para ejecutar el programa: java -cp build/main Ejecuciones.SistemaSaludRural
+
