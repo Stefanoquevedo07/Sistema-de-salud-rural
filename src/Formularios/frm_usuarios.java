@@ -81,7 +81,6 @@ private void actualizarTabla() {
         jLabel3 = new javax.swing.JLabel();
         txt_username = new javax.swing.JTextField();
         txt_nombre = new javax.swing.JTextField();
-        txt_password = new javax.swing.JTextField();
         cmb_rol = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
         btn_agregar = new javax.swing.JButton();
@@ -89,6 +88,8 @@ private void actualizarTabla() {
         btn_volver = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tbl_usuarios = new javax.swing.JTable();
+        txt_password = new javax.swing.JPasswordField();
+        chk_mostrar = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -124,6 +125,9 @@ private void actualizarTabla() {
         ));
         jScrollPane1.setViewportView(tbl_usuarios);
 
+        chk_mostrar.setText("Mostrar Contraseña");
+        chk_mostrar.addActionListener(this::chk_mostrarActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -144,7 +148,9 @@ private void actualizarTabla() {
                         .addGap(55, 55, 55)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txt_username, javax.swing.GroupLayout.DEFAULT_SIZE, 229, Short.MAX_VALUE)
-                            .addComponent(txt_password)))
+                            .addComponent(txt_password))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(chk_mostrar))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel3)
@@ -166,7 +172,8 @@ private void actualizarTabla() {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
-                    .addComponent(txt_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txt_password, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(chk_mostrar))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
@@ -192,7 +199,7 @@ private void actualizarTabla() {
         // TODO add your handling code here:
         try {
     String user = txt_username.getText().trim();
-    String pass = txt_password.getText().trim();
+    String pass = new String(txt_password.getPassword()).trim();
     String nombre = txt_nombre.getText().trim();
     RolUsuario rol = RolUsuario.valueOf(cmb_rol.getSelectedItem().toString());
 
@@ -216,28 +223,30 @@ private void actualizarTabla() {
 
     private void btn_eliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_eliminarActionPerformed
         // TODO add your handling code here:
-        try {
-    String user = txt_username.getText().trim();
-    String pass = txt_password.getText().trim();
-    String nombre = txt_nombre.getText().trim();
-    RolUsuario rol = RolUsuario.valueOf(cmb_rol.getSelectedItem().toString());
+    try {
+            int fila = tbl_usuarios.getSelectedRow();
+            if (fila < 0) {
+                throw new IllegalArgumentException("Seleccione un usuario de la tabla.");
+            }
+            String user = modeloTabla.getValueAt(fila, 0).toString();
 
-    if (rol == RolUsuario.ADMIN) {
-        throw new IllegalArgumentException("No está permitido crear más administradores.");
-    }
+            if (user.equalsIgnoreCase(usuarioActual.getUsername())) {
+                throw new IllegalArgumentException("No puede eliminar la cuenta con la que inició sesión.");
+            }
 
-    Usuario nuevo = new Usuario(user, pass, nombre, rol);
-    gestionUsuarios.agregarUsuario(nuevo);
+            int respuesta = JOptionPane.showConfirmDialog(this,
+                    "¿Eliminar al usuario '" + user + "'?",
+                    "Confirmar eliminación", JOptionPane.YES_NO_OPTION);
+            if (respuesta != JOptionPane.YES_OPTION) {
+                return;
+            }
 
-    JOptionPane.showMessageDialog(this, "Usuario creado correctamente.");
-    actualizarTabla();
-    txt_username.setText("");
-    txt_password.setText("");
-    txt_nombre.setText("");
-    cmb_rol.setSelectedIndex(0);
-} catch (IllegalArgumentException e) {
-    JOptionPane.showMessageDialog(this, e.getMessage(), "Validación", JOptionPane.WARNING_MESSAGE);
-}
+            gestionUsuarios.eliminarUsuario(user);
+            actualizarTabla();
+            JOptionPane.showMessageDialog(this, "Usuario eliminado correctamente.");
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Validación", JOptionPane.WARNING_MESSAGE);
+        }
     }//GEN-LAST:event_btn_eliminarActionPerformed
 
     private void btn_volverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volverActionPerformed
@@ -245,6 +254,11 @@ private void actualizarTabla() {
         new frm_MenuPrincipal(usuarioActual).setVisible(true);
 this.dispose();
     }//GEN-LAST:event_btn_volverActionPerformed
+
+    private void chk_mostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chk_mostrarActionPerformed
+        // TODO add your handling code here:
+        txt_password.setEchoChar(chk_mostrar.isSelected() ? (char) 0 : '\u2022');
+    }//GEN-LAST:event_chk_mostrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -275,6 +289,7 @@ this.dispose();
     private javax.swing.JButton btn_agregar;
     private javax.swing.JButton btn_eliminar;
     private javax.swing.JButton btn_volver;
+    private javax.swing.JCheckBox chk_mostrar;
     private javax.swing.JComboBox<String> cmb_rol;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -283,7 +298,7 @@ this.dispose();
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tbl_usuarios;
     private javax.swing.JTextField txt_nombre;
-    private javax.swing.JTextField txt_password;
+    private javax.swing.JPasswordField txt_password;
     private javax.swing.JTextField txt_username;
     // End of variables declaration//GEN-END:variables
 }
