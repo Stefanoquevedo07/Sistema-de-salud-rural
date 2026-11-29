@@ -11,7 +11,7 @@ Modulo de **registro de pacientes, citas y reportes** en Java (consola). Los dat
 - **Orientado a objetos:** herencia (`Persona` > `Paciente`, `PersonalSalud`), encapsulamiento, polimorfismo (`describirRol`).
 - **Funcional:** `filter`, `map` y `reduce` con Stream API (`ReporteSalud`); funciones de orden superior `filtrar(Predicate)` y `transformar(Function)` en `GestionAtenciones`.
 
-## Patrones de diseño
+## Patrones de diseno
 - **Singleton:** `ProtectorDatos`.
 - **Factory:** `PersonaFactory`.
 
