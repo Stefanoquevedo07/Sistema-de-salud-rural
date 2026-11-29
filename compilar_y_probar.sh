@@ -7,5 +7,6 @@ javac -encoding UTF-8 -d build/main $(find src -name '*.java')
 javac -encoding UTF-8 -cp build/main:$CP_TEST -d build/test $(find test -name '*.java')
 java -cp build/main:build/test:$CP_TEST org.junit.runner.JUnitCore \
   Clases.PacienteTest Clases.ProtectorDatosTest Clases.GestionAtencionesTest \
-  Clases.ReporteSaludTest Clases.GestionCitasTest Clases.ExportadorReportesTest
+  Clases.ReporteSaludTest Clases.GestionCitasTest Clases.ExportadorReportesTest \
+  Usuarios.GestionUsuariosTest
 echo "Para ejecutar el programa: java -cp build/main Ejecuciones.SistemaSaludRural"
