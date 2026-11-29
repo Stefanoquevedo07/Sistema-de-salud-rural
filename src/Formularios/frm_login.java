@@ -4,7 +4,6 @@
  */
 package Formularios;
 
-import Usuarios.GestionUsuarios;
 import Usuarios.Usuario;
 import javax.swing.JOptionPane;
 import Clases.Cita;
@@ -25,7 +24,6 @@ public class frm_login extends javax.swing.JFrame {
     /**
      * Creates new form frm_login
      */
-    private GestionUsuarios gestionUsuarios = new GestionUsuarios();
     public frm_login() {
         initComponents();
         setLocationRelativeTo(null); // Centra la ventana al abrirse
@@ -147,21 +145,19 @@ try {
 
     if (citas.isEmpty()) {
         JOptionPane.showMessageDialog(this,
-            "Paciente: " + paciente.getNombreCompleto() + "\nNo tiene citas programadas actualmente.",
+            "No tiene citas programadas actualmente.",
             "Consulta de Citas", JOptionPane.INFORMATION_MESSAGE);
         return;
     }
 
     DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     StringBuilder sb = new StringBuilder();
-    sb.append("Paciente: ").append(paciente.getNombreCompleto()).append("\n");
     sb.append("Citas programadas:\n\n");
     for (Cita c : citas) {
         sb.append("• Cita #").append(c.getId())
           .append(" | Fecha: ").append(c.getFechaHora().format(fmt))
           .append("\n  Atiende: ").append(c.getPersonal().getNombreCompleto())
           .append(" (").append(c.getPersonal().getCargo()).append(")")
-          .append("\n  Motivo: ").append(c.getMotivo())
           .append("\n\n");
     }
 

@@ -31,7 +31,11 @@ public class ExportadorReportes {
         sb.append("Pacientes con IMC fuera de rango normal: ")
                 .append(reporte.pacientesConImcFueraDeRango().size()).append("\n\n");
         sb.append("CITAS (").append(citas.size()).append(")\n");
-        sb.append(citas.stream().map(Cita::toString).collect(Collectors.joining("\n")));
+        // Sin nombres ni motivo: el archivo puede salir del establecimiento
+        sb.append(citas.stream()
+                .map(c -> "Cita #" + c.getId() + " | " + c.getFechaHora().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
+                        + " | " + c.getPersonal().getCargo() + " | " + c.getEstado())
+                .collect(Collectors.joining("\n")));
         sb.append("\n");
         return escribir(destino, sb.toString());
     }

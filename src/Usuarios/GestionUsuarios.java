@@ -4,7 +4,6 @@
  */
 package Usuarios;
 
-import Clases.ProtectorDatos;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,9 +27,8 @@ public class GestionUsuarios {
         if (username == null || password == null || password.isEmpty()) {
             return null;
     }
-    String huellaIngresada = ProtectorDatos.getInstancia().huella(password);
     for (Usuario u : listaUsuarios) {
-        if (u.getUsername().equals(username) && u.getPassword().equals(huellaIngresada)) {
+        if (u.getUsername().equals(username) && u.verificarPassword(password)) {
             return u;
         }
     }

@@ -29,4 +29,27 @@ public class ExportadorReportesTest {
         assertFalse(v.contains("Anemia"));
         assertFalse(v.contains("Maria"));
     }
+
+    @Test
+    public void resumenConCitasYExcelNoExponenNombresNiMotivos() throws Exception {
+        GestionAtenciones g = new GestionAtenciones();
+        GestionCitas c = new GestionCitas();
+        DatosDemo.cargar(g, c);
+        c.agendar(g.obtenerPacientes().get(0), c.obtenerPersonal().get(0),
+                java.time.LocalDateTime.now().plusDays(1), "Control de anemia");
+        Path dir = Files.createTempDirectory("reportes");
+        ExportadorReportes ex = new ExportadorReportes();
+
+        Path txt = ex.exportarResumen(new ReporteSalud(g.obtenerPacientes()), 5, c.obtenerTodas(), dir.resolve("r.txt"));
+        Path xls = ex.exportarPacientesExcel(g.obtenerPacientes(), dir.resolve("p.xls"));
+        String t = new String(Files.readAllBytes(txt), StandardCharsets.UTF_8);
+        String x = new String(Files.readAllBytes(xls), StandardCharsets.UTF_8);
+
+        assertTrue(t.contains("CITAS (1)"));
+        assertFalse(t.contains("Maria"));
+        assertFalse(t.contains("anemia"));
+        assertFalse(x.contains("10000001"));
+        assertFalse(x.contains("Maria"));
+        assertFalse(x.contains("Anemia"));
+    }
 }

@@ -38,6 +38,12 @@ public class PacienteTest {
         String texto = crear().toString();
         assertFalse(texto.contains("10000001"));
         assertFalse(texto.contains("900000001"));
+        assertFalse(texto.contains("Anemia"));
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void laFabricaRechazaTallaEnCentimetros() {
+        PersonaFactory.crearPaciente("10000009", "X", 20, "M", "900000000", "A", "SIS", 60, 165, "-");
     }
 
     @Test(expected = IllegalArgumentException.class)
@@ -48,6 +54,20 @@ public class PacienteTest {
     @Test(expected = IllegalArgumentException.class)
     public void rechazaTallaCero() {
         new Paciente("10000009", "X", 20, "M", "900000000", "A", "SIS", 60, 0, "-");
+    }
+
+    @Test
+    public void elTelefonoDebeTenerNueveDigitosExactos() {
+        for (String malo : new String[] {"", "90000000", "9000000001", "90000000a"}) {
+            try {
+                PersonaFactory.crearPaciente("10000009", "X", 20, "M", malo, "A", "SIS", 60, 1.6, "-");
+                fail("Debio rechazar el telefono: " + malo);
+            } catch (IllegalArgumentException e) {
+                assertTrue(e.getMessage().contains("9 digitos"));
+            }
+        }
+        assertEquals("900000000", PersonaFactory.crearPaciente("10000009", "X", 20, "M", "900000000",
+                "A", "SIS", 60, 1.6, "-").getTelefono());
     }
 
     @Test

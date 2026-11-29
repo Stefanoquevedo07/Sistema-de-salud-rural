@@ -319,8 +319,8 @@ private void limpiarCampos() {
     String telefono = txt_telefono.getText().trim();
     String caserio = txt_caserio.getText().trim();
     String seguro = cmb_seguro.getSelectedItem().toString();
-    double peso = Double.parseDouble(txt_peso.getText().trim());
-    double talla = Double.parseDouble(txt_talla.getText().trim());
+    double peso = Double.parseDouble(txt_peso.getText().trim().replace(',', '.'));
+    double talla = Double.parseDouble(txt_talla.getText().trim().replace(',', '.'));
     String diagnostico = txt_diagnostico.getText().trim();
 
     Paciente nuevo = PersonaFactory.crearPaciente(

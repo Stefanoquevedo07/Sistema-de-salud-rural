@@ -99,3 +99,28 @@ Paciente ..> ProtectorDatos : usa
 PersonaFactory ..> Paciente : crea
 PersonaFactory ..> PersonalSalud : crea
 ReporteSalud ..> Paciente : lee
+class GestionUsuarios {
+  -List~Usuario~ listaUsuarios
+  +autenticar(String, String) Usuario
+  +agregarUsuario(Usuario)
+  +eliminarUsuario(String)
+}
+class Usuario {
+  -String username
+  -String password
+  -String nombreCompleto
+  +verificarPassword(String) boolean
+}
+class RolUsuario {
+  <<enumeration>>
+  ADMIN
+  MEDICO
+  RECEPCION
+}
+class ExportadorReportes {
+  +exportarResumen(...) Path
+  +exportarPacientesExcel(...) Path
+}
+GestionUsuarios *-- Usuario : composicion
+Usuario --> RolUsuario : asociacion
+ExportadorReportes ..> ReporteSalud : usa

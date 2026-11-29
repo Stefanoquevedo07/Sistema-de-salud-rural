@@ -70,6 +70,6 @@ public class Paciente extends Persona {
                 + " | Edad: " + getEdad() + " | Sexo: " + getSexo() + " | Telefono: " + tel
                 + " | Caserio: " + caserio + " | Seguro: " + seguro
                 + " | IMC: " + String.format("%.1f", calcularImc())
-                + " | Diagnostico: " + getDiagnostico() + "]";
+                + " | Diagnostico: [protegido]]";
     }
 }

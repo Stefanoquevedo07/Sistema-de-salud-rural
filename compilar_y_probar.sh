@@ -9,4 +9,4 @@ java -cp build/main:build/test:$CP_TEST org.junit.runner.JUnitCore \
   Clases.PacienteTest Clases.ProtectorDatosTest Clases.GestionAtencionesTest \
   Clases.ReporteSaludTest Clases.GestionCitasTest Clases.ExportadorReportesTest \
   Usuarios.GestionUsuariosTest
-echo "Para ejecutar el programa: java -cp build/main Ejecuciones.SistemaSaludRural"
+echo "Para ejecutar el programa: java -cp build/main Formularios.frm_login"

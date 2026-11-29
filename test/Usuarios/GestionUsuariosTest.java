@@ -30,7 +30,9 @@ public class GestionUsuariosTest {
         GestionUsuarios g = new GestionUsuarios();
         Usuario u = g.autenticar("medico1", "1234");
         assertNotEquals("1234", u.getPassword());
-        assertEquals(64, u.getPassword().length()); // huella HMAC-SHA256 en hexadecimal
+        assertTrue(u.verificarPassword("1234"));
+        // Con sal aleatoria, dos usuarios con la misma clave guardan hashes distintos
+        assertNotEquals(u.getPassword(), g.autenticar("admin", "1234").getPassword());
     }
 
     @Test

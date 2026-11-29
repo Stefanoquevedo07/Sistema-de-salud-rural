@@ -53,6 +53,8 @@ public frm_citas(GestionCitas gestionCitas, GestionAtenciones gestionAtenciones,
     configurarFechaHora();
     configurarTabla();
     cargarComboPersonal();
+    // Solo personal medico o administrador marca una cita como atendida
+    btn_atender.setVisible(usuarioActual.getRol() != Usuarios.RolUsuario.RECEPCION);
     actualizarTabla();
 }
 
